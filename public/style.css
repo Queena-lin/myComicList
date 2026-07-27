@@ -5,6 +5,7 @@
 }
 header {
   display: flex;
+  flex-direction: column;
   width: 100%;
   padding: 20px 0;
   background-color: #1b347b;
@@ -144,6 +145,12 @@ h2 {
   display: inline;
 }
 
+.log-item {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+}
+
 .form-item {
   display: grid;
   grid-template-columns: minmax(75px, 150px) minmax(185px, 500px);
@@ -175,6 +182,20 @@ h2 {
 .error {
   color: red;
   font-weight: bold;
+}
+
+.disclaimer-banner {
+  background-color: #fff3cd;
+  color: #856404;
+  padding: 10px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: bold;
+  border-bottom: 1px solid #ffeeba;
+}
+
+.disclaimer-banner span {
+  text-decoration: underline;
 }
 
 footer {

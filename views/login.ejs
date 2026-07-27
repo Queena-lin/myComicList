@@ -1,0 +1,20 @@
+<%- include("partials/header.ejs", { title: "登入" }) %>
+<main>
+  <div class="outer-wrap">
+    <h2>登入</h2>
+    <% if (message) { %>
+      <p class="error"><%= message %></p>
+    <% } %>
+    <form action="/login" method="post" class="comic-form">
+      <div class="form-item">
+        <label for="password">管理密碼</label>
+        <input type="password" name="password" id="password" required>
+      </div>
+      <div class="comic-action">
+        <button type="submit" class="btn btn-primary">登入</button>
+        <a href="/comics" class="btn">返回上一頁</a>
+      </div>
+    </form>
+  </div>
+</main>
+<%- include("partials/footer.ejs") %>

@@ -6,7 +6,9 @@ const dayjs = require("dayjs");
 const connectDB = require("./config/db");
 const methodOverride = require("method-override");
 const comicRouter = require("./routes/comicRoute");
-
+const authRouter = require("./routes/authRoute");
+const session = require("express-session");
+const MongoStore = require("connect-mongo").default;
 const app = express();
 
 app.set("view engine", "ejs");
@@ -27,8 +29,31 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(methodOverride("_method"));
 app.use(express.static(path.join(__dirname, "public")));
+app.use(
+  session({
+    secret: process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false,
+    store: MongoStore.create({
+      mongoUrl: process.env.MONGODB_URI,
+      collectionName: "session",
+    }),
+    cookie: {
+      maxAge: 1000 * 60 * 60 * 24, //一天,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
+    },
+  }),
+);
+
+// 將整個 session 物件掛載到 locals（全域）,所有ejs都可以使用
+app.use((req, res, next) => {
+  res.locals.session = req.session;
+  next();
+});
 
 //route
+app.use("/", authRouter);
 app.use("/comics", comicRouter);
 
 //404處理

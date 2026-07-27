@@ -10,5 +10,18 @@
   <body>
     <header>
       <h1><a href="/comics">追漫紀錄</a></h1>
+      <p class="disclaimer-banner">
+        此網站為作品集呈現，為避免更動到資料庫，<span>刪除及表單頁面的建立和修改按鈕</span>點擊後會要求權限外，其餘按鈕皆可點擊並跳往頁面瀏覽
+      </p>
+      <%if(session.isAuthenticated) {%>
+      <form action="/logout" method="post" class="log-item"">
+        <button class="btn btn-small">登出</button>
+      </form>
+      <%}else {%>
+        <div class="log-item">
+          <a href="/login" class="btn btn-small">登入</a>
+        </div>
+        <%}%>
     </header>
-
+  </body>
+</html>
