@@ -1,0 +1,80 @@
+<%- include("partials/header.ejs",{title: message}) %>
+<main>
+  <div class="outer-wrap">
+   <section class="result-container">
+      <p class="result-message"><%=message%></p>
+      <!-- 儲存成功頁面 -->
+      <%if(message === "儲存成功"){ %>
+        <section class="comic-show">
+          <div class="comic-item">
+            <h3><%=newComic.title%></h3>
+            <table class="comic-info">
+              <tr>
+                <th>作者</th>
+                <td><%=newComic.author%></td>
+              </tr>
+              <tr>
+                <th>類型</th>
+                <td><%=newComic.type%></td>
+              </tr>
+              <tr>
+                <th>觀看進度</th>
+                <td><%=newComic.episode%></td>
+              </tr>
+              <tr>
+                <th>觀看平台</th>
+                <td><%=newComic.platform%></td>
+              </tr>
+              <tr>
+                <th>紀錄日期</th>
+                <td><%=dayjs(newComic.date).format("YYYY-MM-DD")%></td>
+              </tr>
+              <tr>
+                <th>備註</th>
+                <td><%=newComic.note%></td>
+              </tr>
+            </table>
+          </div>
+        </section>
+        <%}%>
+              <!-- 修改成功頁面 -->
+      <%if(message === "修改成功"){ %>
+        <section class="comic-show">
+          <div class="comic-item">
+            <h3><%=updatedComic.title%></h3>
+            <table class="comic-info">
+              <tr>
+                <th>作者</th>
+                <td><%=updatedComic.author%></td>
+              </tr>
+              <tr>
+                <th>類型</th>
+                <td><%=updatedComic.type%></td>
+              </tr>
+              <tr>
+                <th>觀看進度</th>
+                <td><%=updatedComic.episode%></td>
+              </tr>
+              <tr>
+                <th>觀看平台</th>
+                <td><%=updatedComic.platform%></td>
+              </tr>
+              <tr>
+                <th>紀錄日期</th>
+                <td><%=dayjs(updatedComic.date).format("YYYY-MM-DD")%></td>
+              </tr>
+              <tr>
+                <th>備註</th>
+                <td><%=updatedComic.note%></td>
+              </tr>
+            </table>
+          </div>
+        </section>
+        <%}%>
+      <div class="comic-action">
+        <a href="/comics" class="btn">返回上一頁</a>
+      </div>
+   </section>
+  </div>
+</main>
+<%- include("partials/footer.ejs") %>

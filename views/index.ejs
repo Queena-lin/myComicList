@@ -1,0 +1,52 @@
+<%- include("partials/header.ejs",{title:"追漫紀錄"}) %>
+<main>
+  <div class="outer-wrap">
+      <section class="basic-action">
+        <h2>我的紀錄</h2>
+        <p>目前共有<%=comics.length%>筆紀錄</p>
+        <form  class="search-form" action="/comics" method="get">
+          <input type="text" name="keyword" placeholder="請輸入書名 / 作者" value="<%= keyword%>">
+          <button type="submit" class="btn btn-primary btn-small">搜尋</button>
+        </form>
+        <% if(!keyword) {%>
+        <a href="/comics/new" class="btn btn-primary">新增紀錄</a>
+        <%} else {%>
+          <p>搜尋：<%=keyword%></p>
+          <p>共有<%=comics.length%>筆資料</p>
+          <%}%>
+      </section>
+      <% if (comics.length === 0) {%>
+        <p class="my-2">找不到任何紀錄</p>
+          <div class="comic-action">
+            <a href="/comics" class="btn btn-small">返回上一頁</a>
+          </div>
+        <%} else {%>
+      <ul class="comic-list">
+        <% comics.forEach(comic=>{%>
+        <li class="comic-item">
+          <h3><%=comic.title%></h3>
+          <table class="comic-info">
+            <tr>
+              <th>觀看進度</th>
+              <td><%=comic.episode%></td>
+            </tr> 
+            <tr>
+              <th>紀錄日期</th>
+              <td><%=dayjs(comic.date).format("YYYY-MM-DD")%></td>
+            </tr>
+          </table>
+           <div class="comic-action">
+            <a href="/comics/<%=comic.id%>" class="btn btn-primary btn-small">查看</a>
+            <a href="/comics/<%=comic.id%>/edit" class="btn btn-secondary btn-small">修改</a>
+            <form action="/comics/<%=comic.id%>?_method=DELETE" method="POST" class="inline-form" onsubmit="return confirm('是否確定要刪除〖<%=comic.title%>〗此筆紀錄？')">
+              <button type="submit" class="btn btn-danger btn-small" >刪除</button>
+            </form>
+          </div>
+        </li>
+        <%})%>
+      </ul>
+      <%}%>
+  </div>
+
+</main>
+<%- include("partials/footer.ejs") %>

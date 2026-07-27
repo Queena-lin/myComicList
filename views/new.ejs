@@ -1,0 +1,43 @@
+<%- include("partials/header.ejs",{title:"新增紀錄"}) %>
+<main>
+  <div class="outer-wrap">
+    <h2>新增紀錄</h2>
+    <!-- <%# if typeof error !== "undefined" && error {%>
+      <p class="error"><%#= error%></p>
+    <%#}%> -->
+    <form action="/comics" method="post" class="comic-form">
+     <div class="form-item">
+        <label for="title">名稱</label>
+        <input type="text" name="title" id="title" required>
+     </div>
+     <div class="form-item">
+        <label for="author">作者</label>
+        <input type="text" name="author" id="author">
+     </div>
+    <div class="form-item">
+        <label for="type">類型</label>
+        <input type="text" name="type" id="type">
+    </div>
+     <div class="form-item">
+        <label for="episode">觀看進度</label>
+        <input type="text" name="episode" id="episode" required>
+     </div>
+     <div class="form-item">
+        <label for="platform">觀看平台</label>
+        <input type="text" name="platform" id="platform">
+     </div>
+     <div class="form-item">
+        <label for="date">紀錄日期</label>
+        <input type="date" name="date" id="date" required>
+     </div>
+     <div class="form-item">
+        <label for="note">備註</label>
+        <textarea name="note" id="note" rows="3"></textarea>
+     </div>
+     <div class="comic-action"> <button type="submit" class="btn btn-primary">建立</button>
+      <a href="/comics" class="btn">返回上一頁</a>
+    </div>
+    </form>
+  </div>
+</main>
+<%- include("partials/footer.ejs") %>

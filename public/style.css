@@ -1,0 +1,193 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+header {
+  display: flex;
+  width: 100%;
+  padding: 20px 0;
+  background-color: #1b347b;
+  justify-content: center;
+  align-items: center;
+}
+h1 a {
+  color: white;
+  text-decoration: none;
+  text-align: center;
+  letter-spacing: 12px;
+}
+
+main {
+  min-height: 425px;
+  background-color: #fff;
+  display: flex;
+  justify-content: center;
+}
+
+.outer-wrap {
+  width: 70%;
+  min-width: 300px;
+  max-width: 800px;
+  /* width: clamp(300px, 70%, 800px); */
+  /* clamp(最小值, 偏好值(相對單位), 最大值)  */
+}
+
+h2 {
+  margin: 10px 0;
+}
+
+.my-2 {
+  margin: 20px 0;
+}
+.basic-action {
+  margin-top: 20px;
+}
+
+.basic-action p {
+  margin: 5px 0;
+}
+
+.search-form {
+  margin: 15px 0;
+}
+
+.search-form input {
+  padding: 0.35rem 0.65rem;
+  font-size: 0.85rem;
+  border-radius: 4px;
+  border: 1px solid rgb(119, 119, 119);
+}
+
+.btn {
+  text-decoration: none;
+  padding: 0.5rem 0.8rem;
+  display: inline-block;
+  background-color: rgb(200, 200, 200);
+  color: black;
+  border: none;
+  border-radius: 5px;
+  font-size: 1rem;
+  cursor: pointer;
+  margin-right: 5px;
+}
+
+.btn-primary {
+  background-color: #428373;
+  color: white;
+}
+
+.btn-secondary {
+  background-color: #a5a24c;
+  color: white;
+}
+
+.btn-danger {
+  background-color: #b94f4f;
+  color: white;
+}
+
+.btn-small {
+  padding: 0.35rem 0.65rem;
+  font-size: 0.85rem;
+}
+
+.comic-list {
+  margin: 20px 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 25px 15px;
+}
+
+.comic-show {
+  width: 70%;
+  min-width: 280px;
+  max-width: 600px;
+  margin: 1.5rem auto;
+}
+.comic-item {
+  border: 1px solid rgb(94, 94, 94);
+  border-radius: 15px;
+  background-color: #f3f3f3;
+  padding: 1rem 1.5rem;
+}
+
+.comic-item h3 {
+  text-wrap: wrap;
+}
+
+.comic-info {
+  margin-top: 10px;
+  width: 100%;
+  border-top: 1px solid rgb(184, 184, 184);
+  text-align: left;
+}
+
+.comic-info tr {
+  height: 1.75rem;
+}
+
+.comic-info th {
+  width: 5.5rem;
+}
+
+.comic-action {
+  margin-top: 10px;
+}
+
+.comic-form {
+  padding: 10px 0 10px 40px;
+}
+
+.inline-form {
+  display: inline;
+}
+
+.form-item {
+  display: grid;
+  grid-template-columns: minmax(75px, 150px) minmax(185px, 500px);
+  padding: 1rem 0;
+}
+
+.form-item label {
+  padding: 5px 0;
+}
+.form-item input,
+.form-item textarea {
+  padding: 5px 8px;
+  font-size: 1rem;
+}
+
+.result-container {
+  margin-top: 3.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.result-message {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.error {
+  color: red;
+  font-weight: bold;
+}
+
+footer {
+  display: flex;
+  width: 100%;
+  margin-top: 25px;
+  padding: 5px 0;
+  background-color: #1b347b;
+  justify-content: center;
+  align-items: center;
+}
+
+footer p {
+  color: white;
+  text-align: center;
+}

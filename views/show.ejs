@@ -1,0 +1,45 @@
+<%- include("partials/header.ejs",{title:comic.title}) %>
+<main>
+  <div class="outer-wrap">
+    <section class="comic-show">
+      <div class="comic-item">
+        <h3><%=comic.title%></h3>
+        <table class="comic-info">
+          <tr>
+            <th>作者</th>
+            <td><%=comic.author%></td>
+          </tr>
+          <tr>
+            <th>類型</th>
+            <td><%=comic.type%></td>
+          </tr>
+          <tr>
+            <th>觀看進度</th>
+            <td><%=comic.episode%></td>
+          </tr>
+          <tr>
+            <th>觀看平台</th>
+            <td><%=comic.platform%></td>
+          </tr>
+          <tr>
+            <th>紀錄日期</th>
+            <td><%=dayjs(comic.date).format("YYYY-MM-DD")%></td>
+          </tr>
+          <tr>
+            <th>備註</th>
+            <td><%=comic.note%></td>
+          </tr>
+        </table>
+          <div class="comic-action">
+          <a href="/comics/<%=comic.id%>/edit" class="btn btn-secondary btn-small">修改</a>
+          <form action="/comics/<%=comic.id%>?_method=DELETE" method="POST" class="inline-form" onsubmit="return confirm('是否確定要刪除〖<%=comic.title%>〗此筆紀錄？')">
+            <button type="submit" class="btn btn-danger btn-small" >刪除</button>
+          </form>
+          <a href="/comics" class="btn btn-small">返回上一頁</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+</main>
+<%- include("partials/footer.ejs") %>
