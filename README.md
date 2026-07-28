@@ -31,20 +31,35 @@
 ```text
 myComicList/
 ├── app.js                     # 主程式（設定 middleware、session、路由、啟動伺服器）
+│
 ├── config/
 │   └── db.js                  # MongoDB 連線設定
+│
 ├── routes/
 │   ├── comicRoute.js          # 漫畫紀錄 RESTful 路由（寫入操作套用 requireAuth）
+│   │
 │   └── authRoute.js           # 登入 / 登出路由
+│
 ├── controllers/
 │   ├── comicController.js     # 控制器（處理請求、操作 model、渲染 views）
+│   │
 │   └── authController.js      # 登入 / 登出邏輯
+│
 ├── middleware/
 │   └── requireAuth.js         # 驗證 session 是否已登入的 middleware
+│
 ├── models/
 │   └── comicModel.js          # Mongoose Schema 與資料存取方法
+│
+├── database/
+│   └── comics.json            # 範例資料JSON檔
+│
+├── scripts/
+│   └── seed.js                # 將comics.json範例資料匯入MongoDB Atlas的腳本
+│
 ├── public/
 │   └── style.css              # 靜態樣式檔
+│
 └── views/                     # EJS 視圖
     ├── partials/
     │   ├── header.ejs
@@ -111,9 +126,9 @@ npm start
 
 ### 登入 / 登出（掛載於根路徑）
 
-| 方法 | 路徑      | 說明                     |
-| ---- | --------- | ------------------------ |
-| GET  | `/login`  | 登入頁面                  |
+| 方法 | 路徑      | 說明                       |
+| ---- | --------- | -------------------------- |
+| GET  | `/login`  | 登入頁面                   |
 | POST | `/login`  | 送出管理密碼並建立 session |
 | POST | `/logout` | 銷毀 session，登出         |
 
