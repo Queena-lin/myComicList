@@ -67,7 +67,14 @@ app.use((err, req, res, next) => {
   res.status(500).render("result", { message: "伺服器發生錯誤" });
 });
 
-const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => {
-  console.log(`port ${PORT} is listening...`);
-});
+// 本機開發時才自行監聽 port；部署在 Vercel 時由 Vercel 接手處理 request/response，
+// 因此只在直接執行「node app.js」時才呼叫 app.listen()
+if (require.main === module) {
+  const PORT = process.env.PORT || 3000;
+  app.listen(PORT, () => {
+    console.log(`port ${PORT} is listening...`);
+  });
+}
+
+// Vercel 需要這支檔案匯出 Express app 本身，才能當作 serverless function 使用
+module.exports = app;
