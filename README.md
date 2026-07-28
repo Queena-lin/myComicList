@@ -1,6 +1,6 @@
 # 追漫紀錄（My Comic List）
 
-一個使用 Node.js、Express 與 MongoDB 建立的漫畫觀看紀錄管理網站，支援新增、查看、修改、刪除以及關鍵字搜尋，並以登入密碼保護資料異動操作。
+一個使用 Node.js、Express 與 MongoDB 建立的漫畫觀看紀錄管理網站，支援新增、查看、修改、刪除以及關鍵字搜尋，並以登入密碼保護資料異動操作。[拜訪網站](https://my-comic-list.vercel.app/comics)
 
 ## 功能特色
 
